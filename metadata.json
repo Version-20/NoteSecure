@@ -1,0 +1,6 @@
+{
+  "name": "Encrypted Notes",
+  "description": "A private, on-device notes app with selectable encryption (Password, PIN, or Pattern) for individual notes and unencrypted visibility for standard notes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stone-850: #24201d;
+  --color-stone-750: #332f2c;
+}
+
+/* Color scheme declarations to prevent native light controls/scrollbars */
+:root,
+html,
+body,
+html.dark,
+body.dark {
+  color-scheme: dark;
+}
+
+/* Light mode overrides for Tailwind v4 theme variables */
+html.light,
+:root.light,
+html[data-theme="light"],
+body.light {
+  color-scheme: light;
+  --color-stone-950: #f7f6f3;
+  --color-stone-900: #ffffff;
+  --color-stone-850: #f2efe9;
+  --color-stone-800: #e7e4dc;
+  --color-stone-750: #ddd9cf;
+  --color-stone-700: #cec8bd;
+  --color-stone-600: #8c857b;
+  --color-stone-500: #706a61;
+  --color-stone-400: #575148;
+  --color-stone-300: #3b362f;
+  --color-stone-200: #26231e;
+  --color-stone-100: #141210;
+  --color-stone-50: #080706;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--color-stone-950);
+  color: var(--color-stone-100);
+}
+
+/* Smooth, gradual transition across all surfaces and text when switching themes */
+body,
+body * {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 350ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+/* Completely remove and hide all scrollbars globally across all platforms */
+html,
+body,
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar,
+::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Live WYSIWYG Markdown Editor */
+.live-editor {
+  outline: none;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.live-editor[data-empty="true"]::before {
+  content: attr(data-placeholder);
+  color: var(--color-stone-600);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.live-editor .live-h1 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-stone-100);
+  margin-top: 0.9rem;
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--color-stone-800);
+}
+
+@media (min-width: 640px) {
+  .live-editor .live-h1 {
+    font-size: 2rem;
+  }
+}
+
+.live-editor .live-h2 {
+  font-size: 1.375rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-stone-100);
+  margin-top: 0.8rem;
+  margin-bottom: 0.35rem;
+}
+
+@media (min-width: 640px) {
+  .live-editor .live-h2 {
+    font-size: 1.5rem;
+  }
+}
+
+.live-editor .live-h3 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--color-stone-100);
+  margin-top: 0.65rem;
+  margin-bottom: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .live-editor .live-h3 {
+    font-size: 1.25rem;
+  }
+}
+
+.live-editor .live-h4 {
+  font-size: 1.02rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--color-stone-200);
+  margin-top: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.live-editor > :first-child {
+  margin-top: 0;
+}
+
+.live-editor .live-p {
+  line-height: 1.65;
+  color: var(--color-stone-200);
+  min-height: 1.5em;
+  margin: 0.15rem 0;
+}
+
+.live-editor .live-blockquote {
+  border-left: 3px solid rgba(245, 158, 11, 0.85);
+  background-color: color-mix(in srgb, var(--color-stone-900) 70%, transparent);
+  padding: 0.35rem 0.75rem;
+  margin: 0.45rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-style: italic;
+  color: var(--color-stone-300);
+}
+
+.live-editor .live-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin: 0.35rem 0;
+  line-height: 1.5;
+}
+
+.live-editor .live-task-checkbox {
+  margin-top: 0.2rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 0.375rem;
+  border: 2px solid var(--color-stone-600);
+  background-color: var(--color-stone-900);
+  color: #141210;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.live-editor .live-task-checkbox:hover {
+  border-color: #f59e0b;
+}
+
+.live-editor .live-task[data-checked="true"] .live-task-checkbox {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+  color: #0c0a09;
+}
+
+.live-editor .live-task-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-stone-200);
+}
+
+.live-editor .live-task[data-checked="true"] .live-task-text {
+  text-decoration: line-through;
+  color: var(--color-stone-500);
+}
+
+.live-editor .live-ul {
+  list-style-type: disc;
+  list-style-position: outside;
+  padding-left: 1.35rem;
+  margin: 0.35rem 0;
+  color: var(--color-stone-200);
+}
+
+.live-editor .live-ol {
+  list-style-type: decimal;
+  list-style-position: outside;
+  padding-left: 1.35rem;
+  margin: 0.35rem 0;
+  color: var(--color-stone-200);
+}
+
+.live-editor .live-li {
+  margin: 0.15rem 0;
+  line-height: 1.6;
+}
+
+.live-editor .live-pre {
+  background-color: var(--color-stone-900);
+  border: 1px solid var(--color-stone-800);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  color: #6ee7b7;
+  overflow-x: auto;
+}
+
+.live-editor .live-inline-code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  background-color: var(--color-stone-900);
+  border: 1px solid var(--color-stone-800);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  color: #fbbf24;
+}
+
+.live-editor .live-link {
+  color: #f59e0b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.live-editor .live-hr {
+  border: 0;
+  border-top: 1px solid var(--color-stone-800);
+  margin: 1rem 0;
+}
+
+.live-editor u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+
